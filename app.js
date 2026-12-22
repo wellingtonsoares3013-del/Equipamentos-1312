@@ -4,7 +4,7 @@
    Grava na planilha Google pela nuvem própria (Apps Script). Nada da obra fica no GitHub. */
 'use strict';
 
-const VERSAO = '1.1.1';
+const VERSAO = '1.1.2';
 const DATA_VERSAO = '22/12/2026';
 const JORNADA = { inicio: '07:00', termino: '16:24', almoco: 60 };   // padrão combinado (07:00 às 16:24) – almoço [a confirmar]
 const MEIO = { inicio: '07:00', termino: '11:00', almoco: 0 };
@@ -149,7 +149,8 @@ function telaLogin() {
       <button class="bt grande" id="btOutra">Já fui liberado: entrar</button>`;
   } else if (g && g.situacao === 'recusado') {
     corpo = `<div class="alerta BLOQUEIA">${esc(g.email)}: acesso não liberado${g.motivo ? ' (' + esc(g.motivo) + ')' : ''}. Fale com ${esc(CONFIG.contato_admin)}.</div>
-      <button class="bt" id="btOutra">Entrar com outra conta</button>`;
+      <button class="bt prim" id="btDeNovo">Já liberaram: tentar de novo</button>
+      <button class="bt" id="btOutra" style="margin-top:8px">Entrar com outra conta</button>`;
   } else {
     corpo = `<p>Entre com a <b>conta Google deste celular</b>.</p><div id="gBotao" class="g-botao"><span class="muted">Carregando o botão do Google…</span></div>
       <p class="mini">A entrada vale até o fim do dia. Depois o app funciona mesmo com sinal fraco: o apontamento fica guardado e sobe sozinho.</p>`;
@@ -157,6 +158,7 @@ function telaLogin() {
   $('#tela').innerHTML = `<div class="card">${corpo}</div><div class="versao">v${VERSAO} – ${DATA_VERSAO}</div>`;
   const on = (id, f) => { const el = $('#' + id); if (el) el.onclick = f; };
   on('btOutra', () => { E.google = null; try { google.accounts.id.disableAutoSelect(); } catch (e) { /* sem GSI */ } desenhar(); });
+  on('btDeNovo', () => respostaGoogle({ credential: E.google.token }));
   on('btPedir', async () => {
     try { const j = await nuvem('pedido', { id_token: E.google.token, nome: $('#inNome').value, observacao: $('#inObs').value });
       E.google.situacao = j.situacao === 'ja' ? 'novo' : 'pedido'; aviso('Pedido enviado ao administrador', 3000); desenhar(); }
