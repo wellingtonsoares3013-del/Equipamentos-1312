@@ -6,6 +6,6 @@
 'use strict';
 const CONFIG = Object.freeze({
   google_client_id: '1063837539324-gmgolcggu5kg8l30en1ldo4gm541mf3e.apps.googleusercontent.com',
-  nuvem_url: '[COLE_AQUI_O_ENDERECO_EXEC]',
+  nuvem_url: 'https://script.google.com/macros/s/AKfycbwPRFNToPe8cEvaKNDzVeuIUrCLBlG_XOVGmHFaIuP-LT6mAtwOrAqbTo6dEnkkOACgig/exec',
   contato_admin: 'Wellington Soares Santos Filho – Planejamento e Custos',
 });
