@@ -5,7 +5,7 @@
    contato_admin: aparece na tela de pedido de acesso. */
 'use strict';
 const CONFIG = Object.freeze({
-  google_client_id: '[COLE_AQUI_O_ID_DO_CLIENTE]',
+  google_client_id: '1063837539324-gmgolcggu5kg8l30en1ldo4gm541mf3e.apps.googleusercontent.com',
   nuvem_url: '[COLE_AQUI_O_ENDERECO_EXEC]',
   contato_admin: 'Wellington Soares Santos Filho – Planejamento e Custos',
 });
