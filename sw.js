@@ -1,6 +1,6 @@
 /* Guarda o app no celular para abrir sem internet. Versão nova = CACHE novo. */
 'use strict';
-const CACHE = 'equip1312-v1.1.2';
+const CACHE = 'equip1312-v1.4.0';
 const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'config.js', 'app.js', 'manifest.json', 'icone.svg', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS.map(a => new Request(a, { cache: 'reload' })))));
