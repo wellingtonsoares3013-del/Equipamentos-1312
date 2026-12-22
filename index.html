@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Segurança: o app só carrega arquivos dele mesmo. Exceções: o botão "Entrar com Google" (accounts.google.com/gsi)
+     e a nuvem da obra (script.google.com – Apps Script próprio deste app). Nenhum dado da obra fica no GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/ https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a4a12">
+<title>Equipamentos 1312</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <button id="btVoltar" class="topo-bt" aria-label="Voltar" hidden>‹</button>
+  <div class="topo-tit">
+    <div id="titulo">Equipamentos 1312</div>
+    <div id="subtitulo" class="topo-sub"></div>
+  </div>
+  <button id="btMenu" class="topo-bt" aria-label="Configurações">⚙</button>
+</header>
+<main id="tela"></main>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<input type="file" id="arqFoto" accept="image/*" capture="environment" hidden>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
